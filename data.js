@@ -3,108 +3,198 @@ const SITE_CONFIG = {
   tagline: "Custom Kernel & Recovery Archive for Redmi Note 10S / POCO M5s (rosemary / maltose / secret)",
   maintainer: "youthfx",
   githubUrl: "https://github.com/Syqmhmmd-commits",
-  telegramUrl: "https://t.me/",
+  telegramUrl: "https://t.me/youthfxx",
   warningBanner:
     "DO NOT flash Eclipse 4.19 kernel on Android 17 ROMs. Always flash a KernelSU mount module (meta-overlayfs / magic_mount) before installing other modules."
 };
 
 const RELEASES = [
   {
-    id: "eclipse-2.2ghz-stockgpu-20261130",
+    id: "eclipse-oc-cpu-gpu",
     category: "kernel",
-    badge: "2.20 GHz + STOCK GPU",
-    title: "Eclipse Kernel — 2.20 GHz CPU + Stock 900 MHz GPU",
-    version: "4.19.696-Eclipse",
+    badge: "OC CPU + GPU",
+    title: "Eclipse Kernel — OC CPU + GPU",
+    version: "4.19.696-Eclipse-OC-CPU-GPU",
     device: "rosemary / maltose / secret",
     androidSupport: "Android 13 – 16 (lineage-23.2 base)",
-    date: "2026-11-30",
-    size: "20M",
-    sha256: "390a32acb4f9d562219e4260753fafb0d9e1fddd998e3ae10af1def9ba065c10",
-    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/download/TAG_KAMU/Eclipse-rosemary-exp-2.2ghz-StockGpu-20261130-1429.zip",
+    date: "2026-11-28",
+    size: "23M",
+    sha256: "0e8a814950230fb6c3594a5eb537e4667cf7818d9ead62ddc2a708b767591dfa",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/tag/kernel",
     mirrorUrl: "",
     highlights: [
-      "CPU OPP Tuning: 2.20 GHz BIG (policy6) & 2.00 GHz (~1.01V) LITTLE (policy0)",
-      "Stock Mali-G76 MC4 GPU (900 MHz) for balanced power & thermal headroom",
+      "Overclocked CPU & GPU profile for rosemary / maltose / secret",
       "Clang 23.1.5 + LLD Full LTO, 300 Hz timer tick, TCP BBR + FQ, & 16ms PELT",
       "27W Fast Charging (bq2597x) & KernelSU Next (Manual Hooks)"
     ],
     notes: "Flash via AnyKernel3. Backup stock boot.img & dtbo.img before flashing."
   },
   {
-    id: "eclipse-2.2ghz-fulllto-20261128",
+    id: "eclipse-oc-gpu-only",
     category: "kernel",
-    badge: "EXP • 2.20 GHz + FULL LTO",
-    title: "Eclipse Kernel (Experimental) — 2.20 GHz CPU + Full LTO",
-    version: "4.19.696-Eclipse-EXP-FullLTO",
+    badge: "OC GPU ONLY",
+    title: "Eclipse Kernel — OC GPU Only",
+    version: "4.19.696-Eclipse-GPU-OC",
     device: "rosemary / maltose / secret",
     androidSupport: "Android 13 – 16 (lineage-23.2 base)",
-    date: "2026-11-28",
-    size: "23M",
-    sha256: "0e8a814950230fb6c3594a5eb537e4667cf7818d9ead62ddc2a708b767591dfa",
-    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/download/TAG_KAMU/Eclipse-rosemary-EXP-2.2GHz-FullLTO-20261128.zip",
+    date: "2026-11-30",
+    size: "20M",
+    sha256: "390a32acb4f9d562219e4260753fafb0d9e1fddd998e3ae10af1def9ba065c10",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/tag/Eclipse",
     mirrorUrl: "",
     highlights: [
-      "Experimental 2.20 GHz CPU build with Clang/LLD Full LTO",
-      "300 Hz timer tick, TCP BBR + Fair Queue (fq), & 16ms PELT scheduler",
-      "27W Fast Charging (bq2597x) & KernelSU Next support"
+      "GPU overclock profile paired with non-OC CPU curve",
+      "Clang 23.1.5 + LLD Full LTO, 300 Hz timer tick, TCP BBR + FQ, & 16ms PELT",
+      "27W Fast Charging (bq2597x) & KernelSU Next (Manual Hooks)"
     ],
-    notes: "Experimental build: monitor thermals & stability under heavy load."
+    notes: "Flash via AnyKernel3. Backup stock boot.img & dtbo.img before flashing."
   },
   {
-    id: "eclipse-419-ksun-20261121",
+    id: "eclipse-oc-cpu-only",
     category: "kernel",
-    badge: "4.19 • KSU NEXT",
-    title: "Eclipse Kernel — Linux 4.19 (KernelSU Next)",
-    version: "4.19-ksun-20261121",
+    badge: "OC CPU ONLY",
+    title: "Eclipse Kernel — OC CPU Only",
+    version: "4.19.696-Eclipse-CPU-OC",
     device: "rosemary / maltose / secret",
     androidSupport: "Android 13 – 16 (lineage-23.2 base)",
     date: "2026-11-21",
     size: "19M",
     sha256: "f8fda56185fd8cd1a5e7201f196854d8797a82472c7495f895d8d508cecf5b4d",
-    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/download/TAG_KAMU/Eclipse-4.19-rosemary-ksun-20261121-0128.zip",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/Eclipse-rosemary/releases/tag/eclipse",
     mirrorUrl: "",
     highlights: [
-      "Linux 4.19 build with KernelSU Next integration",
-      "27W Fast Charging (bq2597x) & AnyKernel3 packaging"
+      "CPU overclock profile (up to 2.20 GHz) with stock GPU clock",
+      "27W Fast Charging (bq2597x) & KernelSU Next (Manual Hooks)"
     ],
     notes: "Flash via AnyKernel3. Backup stock boot.img & dtbo.img before flashing."
   },
   {
-    id: "zenith-rosemary-ksu-20261118",
+    id: "zenith-v30-rosemary",
     category: "kernel",
-    badge: "LINUX 4.14 • KSU",
-    title: "Zenith Kernel (KSU) — Linux 4.14",
-    version: "4.14-zenith-ksu-20261118",
+    badge: "ZENITH V3.0 • LINUX 4.14",
+    title: "Zenith Kernel — v3.0",
+    version: "zenithV3.0",
     device: "rosemary / maltose / secret",
     androidSupport: "Sesuaikan base ROM / Android",
     date: "2026-11-18",
     size: "15M",
     sha256: "b36ff26fc36a3a38dd185e91466bae02ae83813974e9f8b76753e865ea32df2e",
-    downloadUrl: "https://github.com/Syqmhmmd-commits/NAMA_REPO_ZENITH/releases/download/TAG_KAMU/Zenith-rosemary-zenith-ksu-20261118-1512.zip",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/Zenith-rosemary/releases/tag/zenithV3.0",
     mirrorUrl: "",
     highlights: [
-      "Zenith Linux 4.14 build with KSU support for rosemary / maltose / secret",
-      "Sesuaikan detail fitur utama Zenith di sini"
+      "Zenith v3.0 release for rosemary / maltose / secret",
+      "Sesuaikan catatan fitur utama Zenith v3.0 di sini"
     ],
     notes: "Flash via AnyKernel3. Backup stock boot.img & dtbo.img before flashing."
   },
   {
-    id: "zenith-rosemary-20261118",
-    category: "kernel",
-    badge: "LINUX 4.14 • STANDARD",
-    title: "Zenith Kernel — Linux 4.14",
-    version: "4.14-20261118",
+    id: "ofox-r121-rosemary-zip",
+    category: "recovery",
+    badge: "ORANGEFOX • ZIP",
+    title: "OrangeFox Recovery R12.1 A12+ Stable",
+    version: "R12.1_A12+-Stable",
     device: "rosemary / maltose / secret",
-    androidSupport: "Sesuaikan base ROM / Android",
-    date: "2026-11-18",
-    size: "15M",
-    sha256: "1f3409b5b8b53ee84a410531c7eaeb4368c5fbfb718982fcab7c333c15bf6722",
-    downloadUrl: "https://github.com/Syqmhmmd-commits/NAMA_REPO_ZENITH/releases/download/TAG_KAMU/Zenith-rosemary-20261118-1533.zip",
-    mirrorUrl: "",
+    androidSupport: "Android 12+",
+    date: "2026-11-03",
+    size: "66M",
+    sha256: "6a392043a995848f1aa951b1e253848701c0ffb118267475c3d8aab8846725e8",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/OrangeFox-R12.1_A12+-Stable-rosemary.zip",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
     highlights: [
-      "Zenith Linux 4.14 build for rosemary / maltose / secret",
-      "Sesuaikan detail fitur utama Zenith di sini"
+      "OrangeFox Recovery R12.1 installer zip for rosemary"
     ],
-    notes: "Flash via AnyKernel3. Backup stock boot.img & dtbo.img before flashing."
+    notes: "Flash via existing custom recovery, then reboot recovery."
+  },
+  {
+    id: "ofox-r113-rosemary-img",
+    category: "recovery",
+    badge: "ORANGEFOX • 4.19 IMG",
+    title: "OrangeFox Recovery R11.3_0 Stable (4.19)",
+    version: "R11.3_0_Stable-4.19",
+    device: "rosemary / maltose / secret",
+    androidSupport: "Kernel 4.19 base",
+    date: "2026-10-11",
+    size: "67M",
+    sha256: "b144b1e892797a17506098ab17358c5b2dcb0df1ec78ec2154b8f0bbc392b584",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/OrangeFox-R11.3_0_Stable-4.19-Unofficial-rosemary.img",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
+    highlights: [
+      "Unofficial OrangeFox R11.3_0 recovery image for rosemary (Kernel 4.19)"
+    ],
+    notes: "Flash via fastboot, then follow post-flash recovery/ramdisk steps if needed."
+  },
+  {
+    id: "ofox-r113-414-t-vendor-rosemary",
+    category: "recovery",
+    badge: "ORANGEFOX • 4.14 • T VENDOR",
+    title: "OrangeFox Recovery R11.3_0 Stable (4.14 — T Vendor)",
+    version: "R11.3_0_Stable-4.14-Unofficial",
+    device: "rosemary / rosemary_p / maltose / secret",
+    androidSupport: "MIUI 14 - Android 13 (T Vendor) • Kernel 4.14 • A15 Decryption",
+    date: "2025-06-06",
+    size: "67M",
+    sha256: "f086d7c806f012661d5ad5ce3e6b16fa4a6be31c8280ad35001026e1374a55b1",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/OrangeFox-R11.3_0_Stable-4.14-Unofficial-rosemary.img",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
+    highlights: [
+      "Firmware: MIUI 14 - Android 13 (T Vendor), build date 06/06/2025, Kernel 4.14",
+      "AOSP or MIUI supported; HW GUI controls & Android 15 lockscreen decryption fixed"
+    ],
+    notes: "Flash via fastboot, then follow post-flash recovery/ramdisk steps if needed."
+  },
+  {
+    id: "pbrp-40-rosemary-img",
+    category: "recovery",
+    badge: "PBRP • IMG • A16–17",
+    title: "Pitch Black Recovery Project (PBRP) 4.0 — by Mnskkyy",
+    version: "4.0-20260315-1727-UNOFFICIAL",
+    device: "rosemary / maltose / secret",
+    androidSupport: "Android 16 – 17",
+    date: "2026-03-16",
+    size: "67M",
+    sha256: "4da10d7210c99f666ad9902cd29af9a3e7e344406f815b809a88ee15e69b5f03",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/PBRP-rosemary-4.0-20260315-1727-UNOFFICIAL.img",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
+    highlights: [
+      "PBRP 4.0 unofficial recovery image built by Mnskkyy for rosemary / maltose / secret",
+      "For Android 16 – 17"
+    ],
+    notes: "by: Mnskkyy • FOR: Android 16-17"
+  },
+  {
+    id: "pbrp-414-rosemary-img",
+    category: "recovery",
+    badge: "PBRP • 4.14 IMG",
+    title: "PBRP Recovery (4.14)",
+    version: "4.14",
+    device: "rosemary / maltose / secret",
+    androidSupport: "Kernel 4.14 base",
+    date: "2026-06-27",
+    size: "67M",
+    sha256: "b3e6ff2e29b8f1bef3d742cd7937ef093ae77e76523993efa438e0793977cdd2",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/pbrp4.14.img",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
+    highlights: [
+      "PBRP recovery image (4.14) for rosemary"
+    ],
+    notes: "Flash via fastboot, then follow post-flash recovery/ramdisk steps if needed."
+  },
+  {
+    id: "twrp-a11-rosemary-img",
+    category: "recovery",
+    badge: "TWRP • A11 IMG",
+    title: "TWRP Recovery (Android 11)",
+    version: "a11",
+    device: "rosemary / maltose / secret",
+    androidSupport: "Android 11",
+    date: "2026-11-30",
+    size: "67M",
+    sha256: "2ef0718d8bc15e3ac3be3b049015cba408e4f1b860a11511d0522d61356919a7",
+    downloadUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/download/recovery/twrp_a11_rosemary.img",
+    mirrorUrl: "https://github.com/Syqmhmmd-commits/recovery-rosemary/releases/tag/recovery",
+    highlights: [
+      "TWRP recovery image for rosemary"
+    ],
+    notes: "Flash via fastboot, then follow post-flash recovery/ramdisk steps if needed."
   }
 ];

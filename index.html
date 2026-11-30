@@ -69,7 +69,7 @@
         </button>
       </div>
 
-      <input id="search-input" type="text" placeholder="Cari versi, fitur (2.20 GHz, LTO, BBR, OFox)..."
+      <input id="search-input" type="text" placeholder="Cari versi, fitur (2.20 GHz, LTO, BBR, OFox, PBRP)..."
              class="w-full sm:w-80 px-3.5 py-2 rounded-lg bg-card border border-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500" />
     </div>
 
@@ -84,16 +84,16 @@
           <p class="font-semibold text-blue-400">1. Custom Kernel (AnyKernel3)</p>
           <ol class="list-decimal list-inside space-y-1 text-gray-400">
             <li>Backup <code class="text-gray-200">boot.img</code> &amp; <code class="text-gray-200">dtbo.img</code> bawaan ROM.</li>
-            <li>Reboot ke custom recovery (OrangeFox / TWRP).</li>
-            <li>Flash file <code class="text-gray-200">Eclipse-*.zip</code> lalu reboot system.</li>
+            <li>Reboot ke custom recovery (OrangeFox / PBRP / TWRP).</li>
+            <li>Flash file <code class="text-gray-200">Eclipse-*.zip</code> atau <code class="text-gray-200">Zenith-*.zip</code> lalu reboot system.</li>
             <li>Install module mount KernelSU Next sebelum module lain.</li>
           </ol>
         </div>
         <div class="p-3.5 rounded-lg bg-surface border border-border space-y-1.5">
-          <p class="font-semibold text-emerald-400">2. Custom Recovery</p>
+          <p class="font-semibold text-emerald-400">2. Custom Recovery (.img / .zip)</p>
           <ol class="list-decimal list-inside space-y-1 text-gray-400">
-            <li>Via Recovery: Flash zip recovery lalu pilih <em>Reboot Recovery</em>.</li>
-            <li>Via Fastboot: <code class="text-gray-200">fastboot flash recovery recovery.img</code></li>
+            <li>File <code class="text-gray-200">.zip</code>: Flash via recovery aktif lalu pilih <em>Reboot Recovery</em>.</li>
+            <li>File <code class="text-gray-200">.img</code> via Fastboot: <code class="text-gray-200">fastboot flash recovery nama.img</code></li>
             <li>Lalu jalankan <code class="text-gray-200">fastboot reboot recovery</code>.</li>
           </ol>
         </div>
@@ -143,7 +143,7 @@
         const matchCat = currentFilter === 'all' || item.category === currentFilter;
         const haystack = [
           item.title, item.version, item.device, item.badge,
-          item.androidSupport, ...(item.highlights || [])
+          item.androidSupport, item.notes || '', ...(item.highlights || [])
         ].join(' ').toLowerCase();
         return matchCat && (!q || haystack.includes(q));
       });
@@ -161,6 +161,7 @@
         const catColor = isKernel
           ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
           : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        const dlLabel = item.downloadUrl.toLowerCase().endsWith('.img') ? 'Download IMG' : 'Download ZIP';
 
         return `
           <article class="rounded-xl bg-card border border-border hover:border-gray-600 transition p-5 space-y-4">
@@ -191,7 +192,7 @@
                   </a>` : ''}
                 <a href="${item.downloadUrl}" target="_blank" rel="noopener"
                    class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
-                  Download ZIP
+                  ${dlLabel}
                 </a>
               </div>
             </div>
