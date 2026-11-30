@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eclipse Releases — Kernel & Recovery Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0d1117',
+            card: '#161b22',
+            border: '#30363d',
+            accent: '#58a6ff'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-gray-200 min-h-screen font-sans antialiased selection:bg-blue-500/30">
+  <!-- Header -->
+  <header class="border-b border-border bg-card/80 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_12px_#3b82f6]"></span>
+          <h1 id="site-title" class="text-xl font-bold tracking-tight text-white">Eclipse Releases</h1>
+        </div>
+        <p id="site-tagline" class="text-xs sm:text-sm text-gray-400 mt-0.5"></p>
+      </div>
+      <div class="flex items-center gap-2 text-sm">
+        <a id="github-link" href="#" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-lg bg-surface border border-border hover:border-gray-500 transition">
+          GitHub
+        </a>
+        <a id="telegram-link" href="#" target="_blank" rel="noopener"
+           class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 hover:bg-blue-600/30 transition">
+          Telegram
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <!-- Warning Banner -->
+    <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-200 flex items-start gap-3">
+      <span class="text-lg leading-none">⚠️</span>
+      <div>
+        <p class="font-semibold text-amber-300">Important Flashing Notice</p>
+        <p id="warning-text" class="mt-1 text-amber-200/90 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
+      <div class="inline-flex rounded-lg bg-card p-1 border border-border self-start" role="group">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-md text-sm font-medium bg-blue-600 text-white transition">
+          All (<span id="count-all">0</span>)
+        </button>
+        <button data-filter="kernel" class="filter-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white transition">
+          Kernel (<span id="count-kernel">0</span>)
+        </button>
+        <button data-filter="recovery" class="filter-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-gray-400 hover:text-white transition">
+          Recovery (<span id="count-recovery">0</span>)
+        </button>
+      </div>
+
+      <input id="search-input" type="text" placeholder="Cari versi, fitur (2.20 GHz, LTO, BBR, OFox)..."
+             class="w-full sm:w-80 px-3.5 py-2 rounded-lg bg-card border border-border text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500" />
+    </div>
+
+    <!-- Releases List -->
+    <section id="releases-container" class="space-y-4"></section>
+
+    <!-- Flashing Guide -->
+    <section class="rounded-xl bg-card border border-border p-5 space-y-3">
+      <h2 class="text-base font-semibold text-white">Panduan Singkat Flashing</h2>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm text-gray-300">
+        <div class="p-3.5 rounded-lg bg-surface border border-border space-y-1.5">
+          <p class="font-semibold text-blue-400">1. Custom Kernel (AnyKernel3)</p>
+          <ol class="list-decimal list-inside space-y-1 text-gray-400">
+            <li>Backup <code class="text-gray-200">boot.img</code> &amp; <code class="text-gray-200">dtbo.img</code> bawaan ROM.</li>
+            <li>Reboot ke custom recovery (OrangeFox / TWRP).</li>
+            <li>Flash file <code class="text-gray-200">Eclipse-*.zip</code> lalu reboot system.</li>
+            <li>Install module mount KernelSU Next sebelum module lain.</li>
+          </ol>
+        </div>
+        <div class="p-3.5 rounded-lg bg-surface border border-border space-y-1.5">
+          <p class="font-semibold text-emerald-400">2. Custom Recovery</p>
+          <ol class="list-decimal list-inside space-y-1 text-gray-400">
+            <li>Via Recovery: Flash zip recovery lalu pilih <em>Reboot Recovery</em>.</li>
+            <li>Via Fastboot: <code class="text-gray-200">fastboot flash recovery recovery.img</code></li>
+            <li>Lalu jalankan <code class="text-gray-200">fastboot reboot recovery</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border mt-12 py-6 text-center text-xs text-gray-500">
+    Maintained by <span id="footer-maintainer" class="text-gray-300 font-medium"></span> • Flash at your own risk.
+  </footer>
+
+  <script src="./data.js"></script>
+  <script>
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function initHeader() {
+      document.getElementById('site-title').textContent = SITE_CONFIG.brandName;
+      document.getElementById('site-tagline').textContent = SITE_CONFIG.tagline;
+      document.getElementById('warning-text').textContent = SITE_CONFIG.warningBanner;
+      document.getElementById('github-link').href = SITE_CONFIG.githubUrl;
+      document.getElementById('telegram-link').href = SITE_CONFIG.telegramUrl;
+      document.getElementById('footer-maintainer').textContent = SITE_CONFIG.maintainer;
+
+      document.getElementById('count-all').textContent = RELEASES.length;
+      document.getElementById('count-kernel').textContent = RELEASES.filter(r => r.category === 'kernel').length;
+      document.getElementById('count-recovery').textContent = RELEASES.filter(r => r.category === 'recovery').length;
+    }
+
+    function copySha(sha, btn) {
+      navigator.clipboard.writeText(sha).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('text-emerald-400', 'border-emerald-500/40');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('text-emerald-400', 'border-emerald-500/40');
+        }, 1600);
+      });
+    }
+
+    function renderReleases() {
+      const container = document.getElementById('releases-container');
+      const q = searchQuery.toLowerCase().trim();
+
+      const filtered = RELEASES.filter(item => {
+        const matchCat = currentFilter === 'all' || item.category === currentFilter;
+        const haystack = [
+          item.title, item.version, item.device, item.badge,
+          item.androidSupport, ...(item.highlights || [])
+        ].join(' ').toLowerCase();
+        return matchCat && (!q || haystack.includes(q));
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="rounded-xl bg-card border border-border p-8 text-center text-sm text-gray-400">
+            Tidak ada rilis yang cocok dengan filter atau kata kunci tersebut.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isKernel = item.category === 'kernel';
+        const catColor = isKernel
+          ? 'bg-blue-500/15 text-blue-400 border-blue-500/30'
+          : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+
+        return `
+          <article class="rounded-xl bg-card border border-border hover:border-gray-600 transition p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 text-[11px] font-semibold uppercase rounded border ${catColor}">
+                    ${item.category}
+                  </span>
+                  <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-surface border border-border text-gray-300">
+                    ${item.badge}
+                  </span>
+                  <span class="text-xs text-gray-500">${item.date} • ${item.size}</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">${item.title}</h3>
+                <p class="text-xs text-gray-400">
+                  Version: <code class="text-gray-200">${item.version}</code> •
+                  Device: <span class="text-gray-300">${item.device}</span> •
+                  Target: <span class="text-gray-300">${item.androidSupport}</span>
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                ${item.mirrorUrl ? `
+                  <a href="${item.mirrorUrl}" target="_blank" rel="noopener"
+                     class="px-3.5 py-2 rounded-lg text-sm font-medium bg-surface border border-border hover:border-gray-500 transition">
+                    Mirror
+                  </a>` : ''}
+                <a href="${item.downloadUrl}" target="_blank" rel="noopener"
+                   class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">
+                  Download ZIP
+                </a>
+              </div>
+            </div>
+
+            <ul class="space-y-1 text-sm text-gray-300 list-disc list-inside">
+              ${item.highlights.map(h => `<li>${h}</li>`).join('')}
+            </ul>
+
+            <div class="pt-2 border-t border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-gray-500 shrink-0">SHA256:</span>
+                <code class="truncate text-gray-400 bg-surface px-2 py-1 rounded border border-border">${item.sha256}</code>
+                <button onclick="copySha('${item.sha256}', this)"
+                        class="shrink-0 px-2.5 py-1 rounded bg-surface border border-border text-gray-300 hover:text-white transition">
+                  Copy
+                </button>
+              </div>
+              ${item.notes ? `<span class="text-gray-400 italic">${item.notes}</span>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.add('text-gray-400');
+        });
+        btn.classList.add('bg-blue-600', 'text-white');
+        btn.classList.remove('text-gray-400');
+        currentFilter = btn.dataset.filter;
+        renderReleases();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderReleases();
+    });
+
+    initHeader();
+    renderReleases();
+  </script>
+</body>
+</html>
